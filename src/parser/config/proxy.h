@@ -177,6 +177,7 @@ struct Proxy
     tribool AuthenticatedLength;
     tribool XUDP;
     String ShortID;
+    tribool SupportX25519MLKEM768;       // reality-opts: support-x25519mlkem768 (mihomo)
 
     // New parameters from mihomo
     String IpVersion;                    // ip-version: ipv4/ipv6/dual/ipv4-prefer/ipv6-prefer

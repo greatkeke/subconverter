@@ -146,6 +146,7 @@ void vlessConstruct(
         const std::string &xtls,
         const std::string &public_key,
         const std::string &short_id,
+        const std::string &support_x25519mlkem768,
         const std::string &client_fingerprint,
         tribool udp,
         tribool tfo,

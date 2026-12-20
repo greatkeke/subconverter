@@ -700,13 +700,18 @@ void proxyToClash(std::vector<Proxy> &nodes, YAML::Node &yamlnode, const ProxyGr
             if (!x.PublicKey.empty() && !x.ShortID.empty()) {
                 singleproxy["reality-opts"]["public-key"] = x.PublicKey;
                 singleproxy["reality-opts"]["short-id"] = x.ShortID;
-                if (!x.ClientFingerprint.empty()) {
-                    singleproxy["client-fingerprint"] = x.ClientFingerprint;
-                } else if (!x.Fingerprint.empty()) {
-                    singleproxy["client-fingerprint"] = x.Fingerprint;
-                } else {
-                    singleproxy["client-fingerprint"] = "random";
-                }
+                if (x.SupportX25519MLKEM768.get())
+                    singleproxy["reality-opts"]["support-x25519mlkem768"] = true;
+            }
+            // client-fingerprint is not exclusive to REALITY: keep the parsed fingerprint
+            // for regular TLS VLESS as well, and only fall back to random for REALITY
+            // nodes without any fingerprint.
+            if (!x.ClientFingerprint.empty()) {
+                singleproxy["client-fingerprint"] = x.ClientFingerprint;
+            } else if (!x.Fingerprint.empty()) {
+                singleproxy["client-fingerprint"] = x.Fingerprint;
+            } else if (!x.PublicKey.empty() && !x.ShortID.empty()) {
+                singleproxy["client-fingerprint"] = "random";
             }
             if (!scv.is_undef())
                 singleproxy["skip-cert-verify"] = scv.get();
